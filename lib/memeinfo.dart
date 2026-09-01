@@ -1,7 +1,5 @@
-import 'dart:ui';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:memepedia/loading.dart';
 import 'package:memepedia/theme.dart';
 import 'package:memescraper/memescraper.dart';
@@ -10,14 +8,13 @@ import 'package:string_validator/string_validator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MemeInfo extends StatelessWidget {
-  Future<Meme> meme;
-  MiniMeme miniMeme;
+  final Future<Meme> meme;
+  final MiniMeme miniMeme;
 
-  MemeInfo(this.miniMeme) : this.meme = MemeScraper.miniMemeToMeme(miniMeme);
+  MemeInfo(this.miniMeme) : meme = MemeScraper.miniMemeToMeme(miniMeme);
 
   @override
   Widget build(BuildContext context) {
-    //TODO:if all at null, refresh + set background in black and text in white
     return Theme(
       data: Theme.of(context),
       //     .copyWith(
@@ -33,11 +30,7 @@ class MemeInfo extends StatelessWidget {
         backgroundColor: AppTheme.DarkColor,
         appBar: AppBar(
           centerTitle: true,
-          title: Text(
-            'Memepedia',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          backwardsCompatibility: true,
+          title: const Text('Memepedia', style: TextStyle(fontWeight: FontWeight.bold)),
         ),
         body: Center(
           child: Padding(
@@ -58,7 +51,12 @@ class MemeInfo extends StatelessWidget {
                         borderRadius: BorderRadius.circular(18),
                         child: Image.network(
                           miniMeme.image,
-                          // scale: 0.80,
+                          errorBuilder: (_, __, ___) => Container(
+                            height: 180,
+                            width: double.infinity,
+                            color: AppTheme.DarkColor,
+                            child: const Icon(Icons.broken_image, color: AppTheme.BrightColor, size: 48),
+                          ),
                         ),
                       ),
                     ),
@@ -87,72 +85,60 @@ class MemeInfo extends StatelessWidget {
   }
 
   FutureBuilder<Meme> buildMemeInfosFutureBuilder() {
-    return FutureBuilder(
+    return FutureBuilder<Meme>(
       future: meme,
       builder: (BuildContext context, AsyncSnapshot<Meme> snapshot) {
-        var data = snapshot.data;
-        switch (snapshot.connectionState) {
-          case ConnectionState.waiting:
-            return Center(child: CustomLoading());
-          default:
-            if (snapshot.hasError ||
-                snapshot.data == null ||
-                (snapshot.data.link == '' && snapshot.data.name == '') ||
-                (snapshot.data.link == null && snapshot.data.name == null ||
-                    (snapshot.data.link == 'null' &&
-                        snapshot.data.name == 'null')))
-              return Center(
-                  child: Text(
-                      'Error: ${snapshot.error}')); //TODO show an error page
-            else
-              return Column(
-                //TODO: for each check if string == null ? not display : display
-                // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  if (data.type != null) ...[
-                    Center(child: getTypeTags(data.type.toString())),
-                    SizedBox(height: 10),
-                  ],
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CustomLoading());
+        }
+        if (snapshot.hasError || snapshot.data == null) {
+          return _buildErrorState(context, snapshot.error);
+        }
+        final data = snapshot.data!;
+        // Treat empty meme as error (scraper returned nothing)
+        final isEmpty = (data.link == null || data.link == '' || data.link == 'null') &&
+            (data.name == null || data.name == '' || data.name == 'null');
+        if (isEmpty) {
+          return _buildErrorState(context, 'No details found for this meme');
+        }
+        return Column(
+          children: [
+            if (data.type != null && data.type.toString().isNotEmpty) ...[
+              Center(child: getTypeTags(data.type.toString())),
+              const SizedBox(height: 10),
+            ],
                   Center(
                     child: Padding(
-                      padding: EdgeInsets.only(left: 4, right: 4),
+                      padding: const EdgeInsets.only(left: 4, right: 4),
                       child: Wrap(
                         direction: Axis.horizontal,
                         alignment: WrapAlignment.center,
                         children: [
                           if (data.year != null)
-                            getFlex(Icon(Icons.date_range_rounded),
-                                Text(data.year.toString())),
+                            getFlex(const Icon(Icons.date_range_rounded), Text(data.year.toString())),
                           if (data.status != null)
-                            getFlex(Icon(Icons.article_rounded),
-                                Text(data.status.toString())),
+                            getFlex(const Icon(Icons.article_rounded), Text(data.status.toString())),
                           if (data.origin != null)
                             if (isURL(data.origin.toString()))
                               getFlex(
-                                Icon(Icons.system_update_alt_rounded),
+                                const Icon(Icons.system_update_alt_rounded),
                                 InkWell(
-                                  onTap: () => launch(data.origin.toString()),
-                                  child: Text(
-                                    data.origin.toString(),
-                                    style: TextStyle(
-                                        color: AppTheme.BrightAccent),
-                                  ),
+                                  onTap: () => _launchUrl(context, data.origin.toString()),
+                                  child: Text(data.origin.toString(),
+                                      style: const TextStyle(color: AppTheme.BrightAccent)),
                                 ),
                               )
                             else
-                              getFlex(
-                                  Icon(Icons.system_update_alt_rounded),
-                                  Text(data.origin.toString())),
+                              getFlex(const Icon(Icons.system_update_alt_rounded), Text(data.origin.toString())),
                           if (data.link != null)
                             getFlex(
-                                Icon(Icons.link_rounded),
-                                InkWell(
-                                    onTap: () => launch(data.link.toString()),
-                                    child: Text(
-                                      data.link.toString(),
-                                      style: TextStyle(
-                                          color: AppTheme.BrightAccent),
-                                    ))),
+                              const Icon(Icons.link_rounded),
+                              InkWell(
+                                onTap: () => _launchUrl(context, data.link.toString()),
+                                child: Text(data.link.toString(),
+                                    style: const TextStyle(color: AppTheme.BrightAccent)),
+                              ),
+                            ),
                         ],
                       ),
                     ),
@@ -165,10 +151,45 @@ class MemeInfo extends StatelessWidget {
     );
   }
 
+  Widget _buildErrorState(BuildContext context, dynamic error) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 48, color: AppTheme.DarkAccent),
+            const SizedBox(height: 12),
+            Text('Failed to load meme: $error',
+                style: const TextStyle(color: AppTheme.BrightColor), textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(backgroundColor: AppTheme.BrightAccent),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+              onPressed: () => (context as Element).markNeedsBuild(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _launchUrl(BuildContext context, String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Cannot open $url')));
+    }
+  }
+
   List<Widget> getMemeInfos(Meme meme) {
     var list = <Widget>[];
     for (var entry in meme.infos.entries) {
-      if (entry.value != '') {
+      final val = entry.value?.toString() ?? '';
+      if (val.isEmpty || val == 'null') continue;
         list.add(SizedBox(height: 10));
         list.add(
           Center(
@@ -188,8 +209,8 @@ class MemeInfo extends StatelessWidget {
         list.add(Center(
           child: Padding(
               padding: EdgeInsets.only(left: 14, right: 14),
-              child: Text(
-                entry.value,
+              child: SelectableText(
+                val,
                 textAlign: TextAlign.justify,
               )),
         ));
