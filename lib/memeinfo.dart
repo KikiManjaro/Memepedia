@@ -37,7 +37,7 @@ class MemeInfo extends StatelessWidget {
             'Memepedia',
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
-          backwardsCompatibility: true,
+          // backwardsCompatibility removed: true,
         ),
         body: Center(
           child: Padding(

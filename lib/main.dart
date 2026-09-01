@@ -18,7 +18,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  FirebaseAnalytics analytics = FirebaseAnalytics();
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   @override
   Widget build(BuildContext context) {
@@ -155,214 +155,14 @@ class MyHomePageState extends State<MyHomePage> {
           ),
           body: TabBarView(
             children: <Widget>[
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.newest),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.oldest),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.views),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future: MemeListView.create(
-                        widget.memeType, SortedBy.chronological),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future: MemeListView.create(
-                        widget.memeType, SortedBy.reverse_chronological),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.comments),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.images),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.videos),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
+              _memeTab(SortedBy.newest),
+              _memeTab(SortedBy.oldest),
+              _memeTab(SortedBy.views),
+              _memeTab(SortedBy.chronological),
+              _memeTab(SortedBy.reverse_chronological),
+              _memeTab(SortedBy.comments),
+              _memeTab(SortedBy.images),
+              _memeTab(SortedBy.videos),
             ],
           ),
           drawer: NavDrawer(this),
@@ -417,6 +217,26 @@ class MyHomePageState extends State<MyHomePage> {
             ),
           ),
           drawer: NavDrawer(this),
+        ),
+      ),
+    );
+  }
+
+  Widget _memeTab(SortedBy sortedBy) {
+    return Container(
+      color: AppTheme.DarkColor,
+      child: Center(
+        child: FutureBuilder<MemeListView>(
+          future: MemeListView.create(widget.memeType, sortedBy),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Center(child: CustomLoading());
+            }
+            if (snapshot.hasError) {
+              return Text('Error: \${snapshot.error}', style: TextStyle(color: AppTheme.BrightColor));
+            }
+            return snapshot.data!;
+          },
         ),
       ),
     );
