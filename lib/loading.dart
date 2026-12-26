@@ -3,11 +3,13 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:memepedia/theme.dart';
 
 class CustomLoading extends StatelessWidget {
+  const CustomLoading({Key key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
-    return SpinKitThreeBounce(
+    return const SpinKitThreeBounce(
       size: 25,
-      color: AppTheme.BrightAccent,
+      color: AppTheme.brightAccent,
     );
   }
 }

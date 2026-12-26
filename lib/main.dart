@@ -18,7 +18,9 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  FirebaseAnalytics analytics = FirebaseAnalytics();
+  MyApp({Key key}) : super(key: key);
+
+  final FirebaseAnalytics analytics = FirebaseAnalytics();
 
   @override
   Widget build(BuildContext context) {
@@ -31,45 +33,45 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         fontFamily: GoogleFonts.openSans().fontFamily,
         // primarySwatch: Color(0xFFF4EDED),
-        primaryColor: AppTheme.DarkColor,
-        canvasColor: AppTheme.DarkColor,
-        primaryColorLight: AppTheme.BrightAccent,
-        primaryColorDark: AppTheme.DarkAccent,
-        scaffoldBackgroundColor: AppTheme.DarkColor,
-        textTheme: TextTheme(
-          subtitle1: TextStyle(color: AppTheme.BrightColor),
-          subtitle2: TextStyle(color: AppTheme.BrightColor),
-          bodyText1: TextStyle(color: AppTheme.BrightColor),
-          bodyText2: TextStyle(color: AppTheme.BrightColor),
-          headline1: TextStyle(color: AppTheme.BrightColor),
-          headline2: TextStyle(color: AppTheme.BrightColor),
-          headline3: TextStyle(color: AppTheme.BrightColor),
-          headline4: TextStyle(color: AppTheme.BrightColor),
-          headline5: TextStyle(color: AppTheme.BrightColor),
-          headline6: TextStyle(color: AppTheme.BrightColor),
+        primaryColor: AppTheme.darkColor,
+        canvasColor: AppTheme.darkColor,
+        primaryColorLight: AppTheme.brightAccent,
+        primaryColorDark: AppTheme.darkAccent,
+        scaffoldBackgroundColor: AppTheme.darkColor,
+        textTheme: const TextTheme(
+          subtitle1: TextStyle(color: AppTheme.brightColor),
+          subtitle2: TextStyle(color: AppTheme.brightColor),
+          bodyText1: TextStyle(color: AppTheme.brightColor),
+          bodyText2: TextStyle(color: AppTheme.brightColor),
+          headline1: TextStyle(color: AppTheme.brightColor),
+          headline2: TextStyle(color: AppTheme.brightColor),
+          headline3: TextStyle(color: AppTheme.brightColor),
+          headline4: TextStyle(color: AppTheme.brightColor),
+          headline5: TextStyle(color: AppTheme.brightColor),
+          headline6: TextStyle(color: AppTheme.brightColor),
         ),
-        primaryTextTheme: TextTheme(
-          subtitle1: TextStyle(color: AppTheme.BrightColor),
-          subtitle2: TextStyle(color: AppTheme.BrightColor),
-          bodyText1: TextStyle(color: AppTheme.BrightColor),
-          bodyText2: TextStyle(color: AppTheme.BrightColor),
-          headline1: TextStyle(color: AppTheme.BrightColor),
-          headline2: TextStyle(color: AppTheme.BrightColor),
-          headline3: TextStyle(color: AppTheme.BrightColor),
-          headline4: TextStyle(color: AppTheme.BrightColor),
-          headline5: TextStyle(color: AppTheme.BrightColor),
-          headline6: TextStyle(color: AppTheme.BrightColor),
+        primaryTextTheme: const TextTheme(
+          subtitle1: TextStyle(color: AppTheme.brightColor),
+          subtitle2: TextStyle(color: AppTheme.brightColor),
+          bodyText1: TextStyle(color: AppTheme.brightColor),
+          bodyText2: TextStyle(color: AppTheme.brightColor),
+          headline1: TextStyle(color: AppTheme.brightColor),
+          headline2: TextStyle(color: AppTheme.brightColor),
+          headline3: TextStyle(color: AppTheme.brightColor),
+          headline4: TextStyle(color: AppTheme.brightColor),
+          headline5: TextStyle(color: AppTheme.brightColor),
+          headline6: TextStyle(color: AppTheme.brightColor),
         ),
-        hintColor: AppTheme.BrightAccent,
-        inputDecorationTheme: InputDecorationTheme(
+        hintColor: AppTheme.brightAccent,
+        inputDecorationTheme: const InputDecorationTheme(
           border: UnderlineInputBorder(
-              borderSide: BorderSide(color: AppTheme.BrightAccent)),
+              borderSide: BorderSide(color: AppTheme.brightAccent)),
           focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: AppTheme.BrightAccent)),
+              borderSide: BorderSide(color: AppTheme.brightAccent)),
         ),
-        iconTheme: IconThemeData(color: AppTheme.BrightColor),
+        iconTheme: const IconThemeData(color: AppTheme.brightColor),
       ),
-      home: MyHomePage(
+      home: const MyHomePage(
         title: 'Memepedia',
       ),
     );
@@ -77,20 +79,21 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatefulWidget {
-  MyHomePage({Key key, this.title}) : super(key: key);
+  const MyHomePage({Key key, this.title}) : super(key: key);
 
   final String title;
-  Type memeType = Type.confirmed;
-  UnsortableType unsortableType;
 
   @override
   MyHomePageState createState() => MyHomePageState();
 }
 
 class MyHomePageState extends State<MyHomePage> {
+  Type memeType = Type.confirmed;
+  UnsortableType unsortableType;
+
   @override
   Widget build(BuildContext context) {
-    if (widget.memeType != null) {
+    if (memeType != null) {
       return getSortableContainer();
     } else {
       return getUnsortableContainer();
@@ -99,7 +102,7 @@ class MyHomePageState extends State<MyHomePage> {
 
   Container getSortableContainer() {
     return Container(
-      color: AppTheme.DarkColor,
+      color: AppTheme.darkColor,
       child: DefaultTabController(
         length: 8,
         child: Scaffold(
@@ -107,15 +110,15 @@ class MyHomePageState extends State<MyHomePage> {
             centerTitle: true,
             title: Text(
               widget.title,
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             bottom: PreferredSize(
                 child: TabBar(
                     isScrollable: true,
-                    indicatorColor: AppTheme.BrightAccent,
+                    indicatorColor: AppTheme.brightAccent,
                     unselectedLabelColor: Colors.white.withOpacity(0.3),
-                    // indicatorColor: AppTheme.BrightColor,
-                    tabs: [
+                    // indicatorColor: AppTheme.brightColor,
+                    tabs: const [
                       Tab(
                         child: Text('newest'),
                       ),
@@ -141,12 +144,12 @@ class MyHomePageState extends State<MyHomePage> {
                         child: Text('videos'),
                       )
                     ]),
-                preferredSize: Size.fromHeight(30.0)),
+                preferredSize: const Size.fromHeight(30.0)),
             actions: <Widget>[
               Padding(
                 padding: const EdgeInsets.only(right: 16.0),
                 child: IconButton(
-                  icon: Icon(Icons.search),
+                  icon: const Icon(Icons.search),
                   onPressed: () => showSearch(
                       context: context, delegate: CustomSearchDelegate()),
                 ),
@@ -155,214 +158,14 @@ class MyHomePageState extends State<MyHomePage> {
           ),
           body: TabBarView(
             children: <Widget>[
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.newest),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.oldest),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.views),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future: MemeListView.create(
-                        widget.memeType, SortedBy.chronological),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future: MemeListView.create(
-                        widget.memeType, SortedBy.reverse_chronological),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.comments),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.images),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                color: AppTheme.DarkColor,
-                child: Center(
-                  child: FutureBuilder<MemeListView>(
-                    future:
-                        MemeListView.create(widget.memeType, SortedBy.videos),
-                    builder: (BuildContext context,
-                        AsyncSnapshot<MemeListView> snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          return Center(
-                            child: CustomLoading(),
-                          );
-                        default:
-                          if (snapshot.hasError)
-                            return Text(
-                              'Error: ${snapshot.error}',
-                              style: TextStyle(color: AppTheme.BrightColor),
-                            );
-                          else
-                            return snapshot.data;
-                      }
-                    },
-                  ),
-                ),
-              ),
+              _buildMemeTab(SortedBy.newest),
+              _buildMemeTab(SortedBy.oldest),
+              _buildMemeTab(SortedBy.views),
+              _buildMemeTab(SortedBy.chronological),
+              _buildMemeTab(SortedBy.reverse_chronological),
+              _buildMemeTab(SortedBy.comments),
+              _buildMemeTab(SortedBy.images),
+              _buildMemeTab(SortedBy.videos),
             ],
           ),
           drawer: NavDrawer(this),
@@ -373,7 +176,7 @@ class MyHomePageState extends State<MyHomePage> {
 
   Widget getUnsortableContainer() {
     return Container(
-      color: AppTheme.DarkColor,
+      color: AppTheme.darkColor,
       child: DefaultTabController(
         length: 8,
         child: Scaffold(
@@ -384,39 +187,90 @@ class MyHomePageState extends State<MyHomePage> {
               Padding(
                 padding: const EdgeInsets.only(right: 16.0),
                 child: IconButton(
-                  icon: Icon(Icons.search),
+                  icon: const Icon(Icons.search),
                   onPressed: () => showSearch(
                       context: context, delegate: CustomSearchDelegate()),
                 ),
               ),
             ],
           ),
-          body: Container(
-            color: AppTheme.DarkColor,
-            child: Center(
-              child: FutureBuilder<MemeListView>(
-                future: MemeListView.createUnsortable(widget.unsortableType),
-                builder: (BuildContext context,
-                    AsyncSnapshot<MemeListView> snapshot) {
-                  switch (snapshot.connectionState) {
-                    case ConnectionState.waiting:
-                      return Center(
-                        child: CustomLoading(),
-                      );
-                    default:
-                      if (snapshot.hasError)
-                        return Text(
-                          'Error: ${snapshot.error}',
-                          style: TextStyle(color: AppTheme.BrightColor),
-                        );
-                      else
-                        return snapshot.data;
-                  }
-                },
-              ),
-            ),
-          ),
+          body: _buildUnsortableTab(),
           drawer: NavDrawer(this),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMemeTab(SortedBy sortBy) {
+    return Container(
+      color: AppTheme.darkColor,
+      child: Center(
+        child: FutureBuilder<MemeListView>(
+          future: MemeListView.create(memeType, sortBy),
+          builder:
+              (BuildContext context, AsyncSnapshot<MemeListView> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CustomLoading());
+            }
+            if (snapshot.hasError) {
+              return _buildErrorWithRetry(snapshot.error.toString());
+            }
+            final data = snapshot.data;
+            if (data == null) {
+              return const Center(
+                  child: Text('No memes found',
+                      style: TextStyle(color: AppTheme.brightColor)));
+            }
+            return data;
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUnsortableTab() {
+    return Container(
+      color: AppTheme.darkColor,
+      child: Center(
+        child: FutureBuilder<MemeListView>(
+          future: MemeListView.createUnsortable(unsortableType),
+          builder:
+              (BuildContext context, AsyncSnapshot<MemeListView> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CustomLoading());
+            }
+            if (snapshot.hasError) {
+              return _buildErrorWithRetry(snapshot.error.toString());
+            }
+            return snapshot.data ?? const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorWithRetry(String error) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline,
+                size: 48, color: AppTheme.darkAccent),
+            const SizedBox(height: 12),
+            Text('Failed to load: $error',
+                style: const TextStyle(color: AppTheme.brightColor),
+                textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.brightAccent),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+              onPressed: () => setState(() {}),
+            ),
+          ],
         ),
       ),
     );
